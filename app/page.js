@@ -223,23 +223,22 @@ export default function Home() {
         </div>
       </header>
 
-      <div className={`scene-gift${giftOpened ? " is-opened" : ""}`}>
-        <button
-          className={`scene-gift-button${giftOpened ? " is-opened" : ""}`}
-          type="button"
-          onClick={handleOpenGift}
-          aria-label={!giftOpened ? "Nhấn vào hộp quà Gạo ST25 để mở quà và bật nhạc Noel" : musicPlaying ? "Tắt nhạc Noel" : "Bật nhạc Noel"}
-          aria-pressed={musicPlaying}
-        >
-          <img className="scene-gift-bag" src="/images/st25-me-gao.webp" alt="" draggable="false" />
-          <span className="scene-gift-action">
-            {!giftOpened ? "Lời chúc cho bạn" : musicPlaying ? "♫ Đang phát · chạm để tắt" : "♫ Bật nhạc Noel"}
-          </span>
-        </button>
-        {musicIssue && <p className="scene-gift-error" role="status">{musicIssue}</p>}
-      </div>
+      {!giftOpened && (
+        <div className="scene-gift">
+          <button
+            className="scene-gift-button"
+            type="button"
+            onClick={handleOpenGift}
+            aria-label="Nhấn vào hộp quà Gạo ST25 để mở thư và bật nhạc Noel"
+          >
+            <img className="scene-gift-bag" src="/images/st25-me-gao.webp" alt="" draggable="false" />
+            <span className="scene-gift-action">Lời chúc cho bạn</span>
+          </button>
+        </div>
+      )}
 
       {giftOpened && <WishLetter onLineStart={handleLetterLineStart} />}
+      {musicIssue && <p className="scene-gift-error" role="status">{musicIssue}</p>}
 
       <audio
         ref={audioRef}
