@@ -26,6 +26,14 @@ function WishLetter({ onLineStart }) {
   const [characters, setCharacters] = useState(() => LETTER_LINES.map(() => 0));
   const [activeLine, setActiveLine] = useState(0);
   const [complete, setComplete] = useState(false);
+  const [voucherOpening, setVoucherOpening] = useState(false);
+  const [voucherOpened, setVoucherOpened] = useState(false);
+  const [voucherCode, setVoucherCode] = useState("H192696029273557");
+  const [voucherPin, setVoucherPin] = useState("735596");
+  const [copyStatus, setCopyStatus] = useState("");
+  const voucherTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(voucherTimer.current), []);
 
   useEffect(() => {
     let lineIndex = 0;
@@ -72,6 +80,24 @@ function WishLetter({ onLineStart }) {
     };
   }, [onLineStart]);
 
+  function openVoucher() {
+    if (voucherOpening || voucherOpened) return;
+    setVoucherOpening(true);
+    voucherTimer.current = setTimeout(() => {
+      setVoucherOpening(false);
+      setVoucherOpened(true);
+    }, 750);
+  }
+
+  async function copyVoucherValue(label, value) {
+    try {
+      await navigator.clipboard.writeText(value.trim());
+      setCopyStatus(`${label} đã được sao chép.`);
+    } catch {
+      setCopyStatus(`Không thể sao chép ${label.toLowerCase()}. Hãy sao chép thủ công.`);
+    }
+  }
+
   return (
     <section
       className={`wish-panel${complete ? " wish-panel--complete" : ""}`}
@@ -91,6 +117,81 @@ function WishLetter({ onLineStart }) {
           );
         })}
       </div>
+      {complete && !voucherOpened && (
+        <button
+          className={`voucher-trigger${voucherOpening ? " is-opening" : ""}`}
+          type="button"
+          onClick={openVoucher}
+          disabled={voucherOpening}
+        >
+          <span className="voucher-gift-icon" aria-hidden="true">🎁</span>
+          <span>Khoan, còn quà nữa nè!</span>
+        </button>
+      )}
+      {complete && voucherOpened && (
+        <div className="voucher-card" aria-label="Thẻ xem phim CGV">
+          <h2>Thẻ xem phim CGV 200.000đ</h2>
+          <div className="voucher-field">
+            <label htmlFor="voucher-code">Mã thẻ:</label>
+            <span className="voucher-field-control">
+              <input
+                id="voucher-code"
+                type="text"
+                value={voucherCode}
+                onChange={(event) => setVoucherCode(event.target.value)}
+                placeholder="H192696029273557"
+                autoComplete="off"
+                spellCheck="false"
+                aria-label="Mã thẻ voucher"
+              />
+              <button
+                type="button"
+                onClick={() => copyVoucherValue("Mã thẻ", voucherCode)}
+                disabled={!voucherCode.trim()}
+              >
+                Sao chép
+              </button>
+            </span>
+          </div>
+          <div className="voucher-field">
+            <label htmlFor="voucher-pin">Mã PIN:</label>
+            <span className="voucher-field-control">
+              <input
+                id="voucher-pin"
+                type="text"
+                value={voucherPin}
+                onChange={(event) => setVoucherPin(event.target.value)}
+                placeholder="735596"
+                autoComplete="off"
+                spellCheck="false"
+                aria-label="Mã PIN voucher"
+              />
+              <button
+                type="button"
+                onClick={() => copyVoucherValue("Mã PIN", voucherPin)}
+                disabled={!voucherPin.trim()}
+              >
+                Sao chép
+              </button>
+            </span>
+          </div>
+          <p className="voucher-message">Gạo no bụng rồi, giờ đi xem phim cho no mắt! </p>
+          
+          <p className="voucher-message voucher-instructions">
+            Hướng dẫn sử dụng Thẻ Quà Tặng CGV &amp; CGV eGift xem{" "}
+            <a
+              href="https://www.cgv.vn/default/newsoffer/cgv-egift"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              tại đây
+            </a>
+            .
+          </p>
+          <p className="voucher-message">Liên hệ/Zalo: 0908396962 để được hỗ trợ</p>
+          <p className="voucher-copy-status" role="status" aria-live="polite">{copyStatus}</p>
+        </div>
+      )}
     </section>
   );
 }

@@ -217,6 +217,7 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 11px;
   overflow-y: auto;
   padding: 26px 15px 12px;
   transform: translateX(-50%);
@@ -301,12 +302,160 @@ button {
 }
 
 .wish-panel--complete {
-  max-height: 44vh;
+  max-height: min(72vh, calc(100dvh - 130px));
   border-color: rgba(164, 119, 41, .88);
 }
 
 .wish-panel--complete .wish-highlight {
   margin-bottom: 4px;
+}
+
+.voucher-trigger {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid #a66c25;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff1c8, #e9c779);
+  box-shadow: 0 4px 12px rgba(84, 39, 13, .2);
+  color: #713126;
+  font-size: clamp(12px, 3.5vw, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voucher-trigger:focus-visible,
+.voucher-field-control button:focus-visible,
+.voucher-field-control input:focus-visible {
+  outline: 2px solid #7c311f;
+  outline-offset: 2px;
+}
+
+.voucher-trigger:disabled {
+  cursor: wait;
+}
+
+.voucher-gift-icon {
+  display: inline-block;
+  font-size: 1.25em;
+}
+
+.voucher-trigger.is-opening .voucher-gift-icon {
+  animation: voucher-gift-shake .75s ease-in-out;
+}
+
+.voucher-card {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #d6ab50;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(255, 228, 158, .22), transparent 70%),
+    linear-gradient(145deg, #8f2828, #631b25);
+  box-shadow: inset 0 0 0 3px rgba(255, 226, 155, .12), 0 8px 20px rgba(64, 20, 18, .26);
+  color: #fff0ca;
+  font-family: Arial, sans-serif;
+  text-align: left;
+  pointer-events: auto;
+  animation: voucher-reveal .55s ease both;
+}
+
+.voucher-card h2 {
+  margin: 0 0 10px;
+  color: #ffe39a;
+  font-family: inherit;
+  font-size: clamp(15px, 4.2vw, 19px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.voucher-field {
+  display: block;
+  margin-top: 8px;
+  color: #ffe8b5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.voucher-field-control {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.voucher-field-control input {
+  min-width: 0;
+  flex: 1;
+  padding: 7px 8px;
+  border: 1px solid rgba(238, 202, 126, .8);
+  border-radius: 7px;
+  background: #fff8e8;
+  color: #55221f;
+  font: 600 12px/1.2 Arial, sans-serif;
+}
+
+.voucher-field-control input::placeholder {
+  color: #927b65;
+  font-weight: 400;
+}
+
+.voucher-field-control button {
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border: 1px solid #e4c06c;
+  border-radius: 7px;
+  background: #f3d990;
+  color: #54231f;
+  font: 700 11px/1.2 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.voucher-field-control button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.voucher-message,
+.voucher-reminder {
+  margin: 9px 0 0;
+  color: #fff0ca;
+  font-size: clamp(11px, 3.2vw, 13px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.voucher-message {
+  color: #ffe39a;
+}
+
+.voucher-instructions {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.voucher-instructions a {
+  color: #9fc5ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.voucher-copy-status {
+  margin: 6px 0 0;
+  color: #fff8e8;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.voucher-copy-status:empty {
+  display: none;
 }
 
 .typing-caret {
@@ -328,6 +477,19 @@ button {
   50% { opacity: 0; }
 }
 
+@keyframes voucher-gift-shake {
+  0%, 100% { transform: rotate(0) scale(1); }
+  18% { transform: rotate(-14deg) scale(1.12); }
+  36% { transform: rotate(12deg) scale(1.12); }
+  54% { transform: rotate(-10deg) scale(1.08); }
+  72% { transform: rotate(8deg) scale(1.04); }
+}
+
+@keyframes voucher-reveal {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @media (min-width: 760px) {
   .top-bar { padding-right: 28px; padding-left: 28px; }
   .title-block { margin-top: 43px; }
@@ -339,7 +501,7 @@ button {
   .top-bar { min-height: 90px; }
   .title-block { margin-top: 38px; }
   .wish-panel { max-height: 34vh; padding: 24px 12px 10px; }
-  .wish-panel--complete { max-height: 40vh; }
+  .wish-panel--complete { max-height: min(76vh, calc(100dvh - 110px)); }
   .wish-highlight { margin-bottom: 8px; }
 }
 
