@@ -28,8 +28,8 @@ function WishLetter({ onLineStart }) {
   const [complete, setComplete] = useState(false);
   const [voucherOpening, setVoucherOpening] = useState(false);
   const [voucherOpened, setVoucherOpened] = useState(false);
-  const [voucherCode, setVoucherCode] = useState("H192696029273557");
-  const [voucherPin, setVoucherPin] = useState("735596");
+  const [voucherCode, setVoucherCode] = useState("h");
+  const [voucherPin, setVoucherPin] = useState("d");
   const [copyStatus, setCopyStatus] = useState("");
   const voucherTimer = useRef(null);
 
@@ -139,7 +139,7 @@ function WishLetter({ onLineStart }) {
                 type="text"
                 value={voucherCode}
                 onChange={(event) => setVoucherCode(event.target.value)}
-                placeholder="H192696029273557"
+                placeholder=""
                 autoComplete="off"
                 spellCheck="false"
                 aria-label="Mã thẻ voucher"
