@@ -17,7 +17,7 @@ Mở `http://localhost:3000`. Tên người nhận có thể truyền qua URL, v
 
 `public/audio/merry-christmas.mp3` là bản **We Wish You a Merry Christmas** do Starlifter and Roots in Blue (United States Air Force Band of Mid-America) trình bày. Wikimedia Commons ghi nhận bản thu này là tác phẩm public domain của Không quân Hoa Kỳ: [trang tài nguyên và giấy phép](https://commons.wikimedia.org/wiki/File:We_Wish_You_a_Merry_Christmas_(2020)_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3). Nhóm Roots in Blue có ca sĩ: [thông tin nhóm](https://www.music.af.mil/Bands/US-Air-Force-Band-of-Mid-America/Ensembles/rootsinblue/).
 
-Trình phát phát lặp, tăng âm lượng nhẹ khi bắt đầu và chỉ phát sau khi người nhận bấm **Bật nhạc Noel**.
+Trình phát phát lặp, tăng âm lượng nhẹ khi bắt đầu và chỉ phát sau khi người nhận chạm hộp quà Gạo ST25 dưới gốc cây thông. Lời chúc cũng bắt đầu xuất hiện sau thao tác mở quà.
 
 ## Build và deploy Vercel
 

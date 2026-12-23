@@ -11,7 +11,7 @@ const FilmCanvas = dynamic(() => import("./FilmCanvas"), {
 const GREETING = "Giáng Sinh an lành 🎄";
 const MUSIC_PATH = "/audio/merry-christmas.mp3";
 const MISSING_MUSIC_MESSAGE = "Chưa có bản thu có lời. Thêm file nhạc được phép sử dụng vào public/audio/merry-christmas.mp3.";
-const AUTOPLAY_BLOCKED_MESSAGE = "Trình duyệt chặn tự phát nhạc. Chạm “Bật nhạc Noel” để nghe.";
+const AUTOPLAY_BLOCKED_MESSAGE = "Trình duyệt chặn phát nhạc. Chạm lại vào hộp quà để thử.";
 const LETTER_LINES = [
   { text: "Không phải món quà đắt tiền.", className: "wish-first" },
   { text: "Là một bữa cơm ấm.", className: "wish-highlight" },
@@ -97,8 +97,9 @@ function WishLetter({ onLineStart }) {
 
 export default function Home() {
   const [recipient, setRecipient] = useState("bạn");
-  const [particleText, setParticleText] = useState(LETTER_LINES[0].text);
+  const [particleText, setParticleText] = useState("");
   const [welcome, setWelcome] = useState(false);
+  const [giftOpened, setGiftOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicIssue, setMusicIssue] = useState("");
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -157,27 +158,6 @@ export default function Home() {
     }, 40);
   }, []);
 
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.volume = 0;
-    audio.play()
-      .then(() => {
-        setMusicPlaying(true);
-        fadeVolume(audio, 0.34, 1800);
-      })
-      .catch((error) => {
-        setMusicPlaying(false);
-        setMusicIssue(
-          error.name === "NotAllowedError"
-            ? AUTOPLAY_BLOCKED_MESSAGE
-            : audio.error
-              ? MISSING_MUSIC_MESSAGE
-              : "Không thể tự phát nhạc. Chạm “Bật nhạc Noel” để thử lại.",
-        );
-      });
-  }, [fadeVolume]);
-
   async function toggleMusic() {
     const audio = audioRef.current;
     if (!audio) return;
@@ -223,6 +203,11 @@ export default function Home() {
     setMusicPlaying(false);
   }
 
+  function handleOpenGift() {
+    setGiftOpened(true);
+    void toggleMusic();
+  }
+
   return (
     <main className="christmas-world">
       <FilmCanvas
@@ -236,30 +221,31 @@ export default function Home() {
         <div className="title-block">
           <h1>Món quà Noel dành cho {recipient}</h1>
         </div>
-        <div className="music-control">
-          <button
-            className={`music-button${musicPlaying ? " is-playing" : ""}`}
-            type="button"
-            onClick={toggleMusic}
-            aria-label={musicPlaying ? "Tắt nhạc Noel" : "Bật nhạc Noel"}
-            aria-pressed={musicPlaying}
-          >
-            {musicPlaying && <span className="record-disc" aria-hidden="true" />}
-            <span>{musicPlaying ? "Tắt nhạc" : "🎄 Bật nhạc Noel"}</span>
-          </button>
-          {musicPlaying && <p className="music-playing-note">Đang phát · chạm để tắt</p>}
-          {musicIssue && <p className="music-issue" role="status">{musicIssue}</p>}
-        </div>
       </header>
 
-      <WishLetter onLineStart={handleLetterLineStart} />
+      <div className={`scene-gift${giftOpened ? " is-opened" : ""}`}>
+        <button
+          className={`scene-gift-button${giftOpened ? " is-opened" : ""}`}
+          type="button"
+          onClick={handleOpenGift}
+          aria-label={!giftOpened ? "Nhấn vào hộp quà Gạo ST25 để mở quà và bật nhạc Noel" : musicPlaying ? "Tắt nhạc Noel" : "Bật nhạc Noel"}
+          aria-pressed={musicPlaying}
+        >
+          <img className="scene-gift-bag" src="/images/st25-me-gao.webp" alt="" draggable="false" />
+          <span className="scene-gift-action">
+            {!giftOpened ? "Lời chúc cho bạn" : musicPlaying ? "♫ Đang phát · chạm để tắt" : "♫ Bật nhạc Noel"}
+          </span>
+        </button>
+        {musicIssue && <p className="scene-gift-error" role="status">{musicIssue}</p>}
+      </div>
+
+      {giftOpened && <WishLetter onLineStart={handleLetterLineStart} />}
 
       <audio
         ref={audioRef}
         src={MUSIC_PATH}
         loop
-        autoPlay
-        preload="auto"
+        preload="none"
         onError={handleMusicError}
         onPlay={handleMusicPlay}
         onPause={handleMusicPause}

@@ -356,9 +356,9 @@ function Gifts() {
   return (
     <group>
       {[
-        [-0.82, 0.28, 0.2, 0.74, 0.55, 0.66, "#9e3b39"],
-        [0.7, 0.33, -0.02, 0.88, 0.65, 0.74, "#315d4a"],
-        [0.02, 0.23, 0.62, 0.66, 0.44, 0.55, "#a97846"],
+        [-1.05, 0.34, 1.08, 0.9, 0.72, 0.78, "#9e3b39"],
+        [1.05, 0.36, 1.02, 0.98, 0.76, 0.82, "#315d4a"],
+        [0, 0.27, 1.7, 0.8, 0.62, 0.72, "#a97846"],
       ].map(([x, y, z, sx, sy, sz, color], index) => (
         <group key={index} position={[x, y, z]}>
           <mesh castShadow receiveShadow>
@@ -670,7 +670,9 @@ function WishParticles({ text, lowPower, reducedMotion }) {
     mesh.current.instanceMatrix.needsUpdate = true;
   });
 
-  return <instancedMesh ref={mesh} args={[geometry, material, count]} frustumCulled={false} />;
+  return text && targets.length
+    ? <instancedMesh ref={mesh} args={[geometry, material, count]} frustumCulled={false} />
+    : null;
 }
 
 function Snowfall({ lowPower, welcome, reducedMotion }) {

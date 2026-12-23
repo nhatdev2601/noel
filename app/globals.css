@@ -114,91 +114,95 @@ button {
   text-wrap: balance;
 }
 
-.music-control {
+.scene-gift {
   position: absolute;
-  z-index: 1;
-  top: max(10px, env(safe-area-inset-top));
-  right: 12px;
-  width: min(180px, 46vw);
+  z-index: 4;
+  left: calc(50% + clamp(72px, 17vw, 190px));
+  bottom: max(16vh, 112px);
+  width: min(112px, 28vw);
+  transform: translateX(-50%);
   pointer-events: auto;
 }
 
-.music-button {
+.scene-gift.is-opened {
+  bottom: max(30vh, 220px);
+}
+
+.scene-gift-button {
   display: flex;
   width: 100%;
-  min-height: 44px;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 7px 10px;
-  border: 1px solid rgba(245, 216, 152, .72);
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(106, 76, 35, .9), rgba(30, 45, 50, .94));
-  color: #ffedc5;
-  box-shadow: 0 0 22px rgba(245, 196, 99, .18), inset 0 0 12px rgba(255, 227, 168, .08);
-  font-size: 12px;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff1c8;
   cursor: pointer;
+  text-shadow: 0 1px 4px rgba(20, 12, 8, .8);
   -webkit-tap-highlight-color: transparent;
-  transition: box-shadow .25s ease, transform .25s ease;
+  transition: transform .2s ease, filter .2s ease;
 }
 
-.music-button:hover {
-  box-shadow: 0 0 28px rgba(245, 196, 99, .36), inset 0 0 12px rgba(255, 227, 168, .12);
+.scene-gift-bag {
+  display: block;
+  width: 100%;
+  max-height: clamp(116px, 22vh, 160px);
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .55));
 }
 
-.music-button:active {
-  transform: scale(.97);
+.scene-gift-button:hover {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0 12px rgba(245, 214, 144, .55));
 }
 
-.music-button:focus-visible {
+.scene-gift-button:active {
+  transform: scale(.96);
+}
+
+.scene-gift-button:focus-visible {
   outline: 2px solid #fff0c7;
-  outline-offset: 3px;
+  outline-offset: 6px;
 }
 
-.record-disc {
-  position: relative;
-  display: inline-block;
-  width: 15px;
-  height: 15px;
-  flex: 0 0 15px;
-  border: 1px solid rgba(255, 239, 196, .85);
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, #28231b 0 2px, #aa8650 2px 3px);
-  animation: record-spin 2.4s linear infinite;
+.scene-gift-button.is-opened {
+  filter: drop-shadow(0 8px 14px rgba(245, 214, 144, .38));
 }
 
-.record-disc::after {
-  position: absolute;
-  top: 5px;
-  left: 5px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #ffe4a0;
-  content: "";
-}
-
-.music-playing-note {
-  margin: 5px 0 0;
-  color: #ffe8b7;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  line-height: 1.3;
+.scene-gift-action {
+  display: block;
+  width: max-content;
+  max-width: 185px;
+  padding: 7px 10px;
+  border: 1px solid rgba(245, 216, 152, .84);
+  border-radius: 999px;
+  background: rgba(22, 37, 43, .94);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .38);
+  color: #ffedc5;
+  font-size: 11px;
+  line-height: 1.25;
   text-align: center;
-  text-shadow: 0 1px 5px #000;
 }
 
-.music-issue {
-  margin: 7px 0 0;
+.scene-gift-error {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: min(220px, 75vw);
+  margin: 0;
   padding: 7px 9px;
-  border: 1px solid rgba(246, 210, 135, .42);
-  border-radius: 11px;
-  background: rgba(8, 18, 30, .76);
+  border: 1px solid rgba(246, 210, 135, .55);
+  border-radius: 10px;
+  background: rgba(8, 18, 30, .9);
   color: #ffe2a6;
   font-family: Arial, sans-serif;
   font-size: 10px;
   line-height: 1.35;
   text-align: center;
+  text-shadow: none;
+  transform: translateX(-50%);
   overflow-wrap: anywhere;
 }
 
@@ -316,10 +320,6 @@ button {
   animation: caret-blink .8s step-end infinite;
 }
 
-@keyframes record-spin {
-  to { transform: rotate(360deg); }
-}
-
 @keyframes wish-appear {
   from { opacity: 0; transform: translate(-50%, 12px); filter: blur(4px); }
   to { opacity: 1; transform: translate(-50%, 0); filter: blur(0); }
@@ -333,13 +333,14 @@ button {
   .top-bar { padding-right: 28px; padding-left: 28px; }
   .title-block { margin-top: 43px; }
   .eyebrow { font-size: 9px; }
-  .music-control { right: 24px; width: 180px; }
   .wish-panel { width: min(820px, calc(100% - 40px)); }
 }
 
 @media (max-height: 680px) {
   .top-bar { min-height: 90px; }
   .title-block { margin-top: 38px; }
+  .scene-gift { bottom: max(14vh, 96px); }
+  .scene-gift.is-opened { bottom: max(30vh, 205px); }
   .wish-panel { max-height: 34vh; padding: 24px 12px 10px; }
   .wish-panel--complete { max-height: 40vh; }
   .wish-highlight { margin-bottom: 8px; }
